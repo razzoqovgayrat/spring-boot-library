@@ -17,9 +17,6 @@ public interface FineRepository extends JpaRepository<Fine, Long> {
     // bitta Loan uchun bir nechta Fine hosil bo'lib ketmasligi uchun)
     Optional<Fine> findByLoanIdAndStatus(Long loanId, FineStatus status);
 
-    Optional<Fine> findByIdAndStatus(Long id, FineStatus status);
-
-
     // MEMBER_FINE_LIMIT_EXCEEDED tekshiruvi uchun
     @Query("""
             select coalesce(sum(f.amount), 0) from Fine f
